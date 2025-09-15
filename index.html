@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Git para não desenvolvedores | Aprendendo com uma receita de bolo 🍰
+    </title>
+
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Poppins, Inter, Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prism.js for syntax highlighting -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Poppins", sans-serif;
+      }
+      pre,
+      code {
+        font-family: "Fira Code", monospace;
+      }
+      /* Custom scrollbar for a cleaner look */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 leading-relaxed">
+    <main class="container mx-auto max-w-4xl p-6 md:p-12">
+      <header class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-900">
+          Git para não desenvolvedores
+        </h1>
+        <h2 class="text-2xl md:text-3xl text-slate-600 mt-2">
+          Aprendendo com uma receita de bolo 🍰
+        </h2>
+      </header>
+
+      <section
+        class="mb-12 space-y-4 bg-white p-8 rounded-xl shadow-sm border border-slate-200"
+      >
+        <p>
+          Imagine que você e seus amigos gostariam de criar um caderno de
+          receitas colaborativo, onde todos pudessem escrever receitas, alterar
+          os ingredientes ou o modo de preparo. Como vocês poderiam fazer isso
+          sem deixar bagunçado?
+        </p>
+        <p>
+          Vocês poderiam usar o <strong class="text-indigo-600">Git</strong>,
+          que vai funcionar como um caderno mágico. Nele é possível:
+        </p>
+        <ul class="list-disc list-inside space-y-2 pl-4 text-slate-700">
+          <li>Guardar todas as versões da sua receita</li>
+          <li>Trabalhar com várias pessoas ao mesmo tempo na mesma receita</li>
+          <li>Sempre conseguir voltar atrás no que editou</li>
+          <li>Ver quem editou e quando cada parte foi alterada</li>
+        </ul>
+      </section>
+
+      <blockquote
+        class="my-12 p-6 bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg shadow-sm"
+      >
+        <p class="font-semibold text-lg text-indigo-900">
+          💡 O que é Git tecnicamente?
+        </p>
+        <p class="mt-2 text-indigo-800 italic">
+          "O Git é um sistema de controle de revisão distribuído, rápido,
+          escalável e com um conjunto de comandos incomumente rico que oferece
+          operações de alto nível e acesso completo aos seus recursos."
+        </p>
+        <footer class="text-right text-sm mt-4 text-indigo-600">
+          Fonte:
+          <a
+            href="https://git-scm.com/docs/git/pt_BR"
+            target="_blank"
+            class="underline"
+            >git-scm.com</a
+          >
+        </footer>
+      </blockquote>
+
+      <section id="difference" class="mb-12">
+        <h2 class="text-3xl font-bold mb-6 border-b-2 border-slate-200 pb-2">
+          Git vs GitLab/GitHub - Entendendo a diferença 🤔
+        </h2>
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm border border-slate-200 space-y-4"
+        >
+          <p>
+            Para compartilhar esse caderno com várias pessoas, vamos precisar
+            guardá-lo em um local <em class="font-semibold">online</em>, em um
+            serviço remoto que todos possam acessar.
+          </p>
+          <p class="font-semibold text-slate-900">Pense assim:</p>
+          <ul class="list-none space-y-3 pl-4">
+            <li>
+              <strong class="text-indigo-600">Git</strong> = O caderno mágico
+              (programa que você instala no seu computador)
+            </li>
+            <li>
+              <strong class="text-purple-600">GitLab/GitHub</strong> = A
+              biblioteca pública onde você guarda o caderno para todos verem
+              (site na internet)
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <hr class="my-12 border-slate-200" />
+
+      <section id="recipe-example" class="mb-12">
+        <h2 class="text-3xl font-bold mb-6">Bolo de Chocolate 🍫</h2>
+        <p class="mb-4">Vamos usar essa receita durante todo o tutorial:</p>
+        <pre><code class="language-text">BOLO DE CHOCOLATE
+
+Ingredientes:
+- 2 xícaras de farinha
+- 1 xícara de açúcar
+- 1/2 xícara de chocolate em pó
+- 2 ovos
+- 1 xícara de leite
+
+Modo de preparo:
+1. Misture os ingredientes secos
+2. Adicione os ovos e o leite
+3. Asse por 30 minutos a 180°C</code></pre>
+      </section>
+
+      <section id="commands" class="mb-12">
+        <h2 class="text-3xl font-bold mb-8 border-b-2 border-slate-200 pb-2">
+          Principais comandos 📦
+        </h2>
+
+        <div class="space-y-10">
+          <!-- git add -->
+          <div
+            class="bg-white p-8 rounded-xl shadow-sm border border-slate-200"
+          >
+            <h3 class="text-2xl font-semibold mb-3">
+              Preparando o bolo (git add) ➕
+            </h3>
+            <p class="mb-4">
+              Quando você modifica uma receita no seu caderno pessoal, essas
+              mudanças ainda não estão prontas para serem compartilhadas. O
+              <strong>git add</strong> é como
+              <strong>selecionar quais mudanças</strong> você quer incluir na
+              próxima "página oficial" do caderno compartilhado.
+            </p>
+            <p class="mb-4">
+              É como separar os ingredientes na bancada antes de começar a
+              cozinhar.
+            </p>
+            <pre><code class="language-bash"># Você modificou a receita e quer preparar as mudanças
+git add receita-bolo.txt
+
+# Ou adicionar todas as mudanças do caderno de uma vez só
+git add .</code></pre>
+          </div>
+
+          <!-- git commit -->
+          <div
+            class="bg-white p-8 rounded-xl shadow-sm border border-slate-200"
+          >
+            <h3 class="text-2xl font-semibold mb-3">
+              Anotando no Livro de Receitas (git commit) 📝
+            </h3>
+            <p class="mb-4">
+              Agora que você selecionou as mudanças com
+              <strong>git add</strong>, o <strong>git commit</strong> realmente
+              escreve essas mudanças no histórico oficial do caderno, com uma
+              explicação do que foi alterado.
+            </p>
+            <p class="mb-4">
+              É como escrever definitivamente na receita oficial: "Mudança feita
+              em 15/09/2025: Aumentei o açúcar porque testei e ficou mais
+              gostoso assim."
+            </p>
+            <pre><code class="language-bash">git commit -m "Aumentei açúcar para 2 xícaras - fica mais doce"</code></pre>
+          </div>
+
+          <!-- git fetch -->
+          <div
+            class="bg-white p-8 rounded-xl shadow-sm border border-slate-200"
+          >
+            <h3 class="text-2xl font-semibold mb-3">
+              Checando se Alguém Trouxe Receitas Novas (git fetch) 👀
+            </h3>
+            <p class="mb-4">
+              É como ligar para sua avó e perguntar: "Vó, você tem alguma
+              receita nova no seu caderno que eu ainda não vi?" O
+              <strong>git fetch</strong>
+              verifica se existem mudanças no caderno compartilhado online, mas
+              <strong>não traz</strong> automaticamente para o seu caderno
+              pessoal.
+            </p>
+            <p class="mb-4">
+              O Git te informa "Sua prima Maria adicionou 3 receitas novas e seu
+              tio João mudou o tempo de forno", mas essas mudanças ainda não
+              aparecem no seu caderno. Você só fica sabendo que existem.
+            </p>
+            <p class="mb-4 bg-slate-100 p-4 rounded-md">
+              <strong>Por que é útil:</strong> Você pode decidir se quer pegar
+              essas mudanças agora ou depois, sem ser "forçado" a aceitar tudo
+              de uma vez.
+            </p>
+            <pre><code class="language-bash">git fetch</code></pre>
+          </div>
+
+          <!-- git pull -->
+          <div
+            class="bg-white p-8 rounded-xl shadow-sm border border-slate-200"
+          >
+            <h3 class="text-2xl font-semibold mb-3">
+              Pegando as receitas novas (git pull) ⬇️
+            </h3>
+            <p class="mb-4">
+              Agora você realmente pega as receitas novas que descobriu com
+              <strong>git fetch</strong> e as adiciona no seu caderno pessoal.
+              Todas as mudanças que estavam no caderno compartilhado agora
+              aparecem no seu computador.
+            </p>
+            <pre><code class="language-bash">git pull</code></pre>
+          </div>
+
+          <!-- git push -->
+          <div
+            class="bg-white p-8 rounded-xl shadow-sm border border-slate-200"
+          >
+            <h3 class="text-2xl font-semibold mb-3">
+              Enviando Suas Receitas para Todos (git push) ⬆️
+            </h3>
+            <p class="mb-4">
+              Você testou uma melhoria na receita e agora quer compartilhar com
+              toda a família. O <strong>git push</strong> envia suas mudanças do
+              seu computador para o caderno compartilhado online.
+            </p>
+            <p class="mb-4">
+              É como colocar sua receita melhorada no caderno da família para
+              que todos possam ver e usar.
+            </p>
+            <pre><code class="language-bash">git push</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr class="my-12 border-slate-200" />
+
+      <section id="workflow" class="mb-12">
+        <h2 class="text-3xl font-bold mb-6">
+          Fluxo de Trabalho - Sua receita diária 👨‍🍳
+        </h2>
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm border border-slate-200 space-y-6"
+        >
+          <h3 class="text-xl font-semibold text-slate-800">
+            Cenário: Você quer melhorar a receita do bolo
+          </h3>
+          <div>
+            <p class="font-semibold">
+              Passo 1 - Sempre comece verificando novidades:
+            </p>
+            <pre><code class="language-bash">git fetch  # "Oi pessoal, tem novidade no caderno?"
+git pull   # "Vou pegar as novidades para o meu caderno"</code></pre>
+          </div>
+          <div>
+            <p class="font-semibold">Passo 2 - Faça suas mudanças:</p>
+            <ul class="list-disc list-inside pl-4">
+              <li>Abra o arquivo `receita-bolo.txt`</li>
+              <li>Mude "2 ovos" para "3 ovos" e salve o arquivo.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold">Passo 3 - Prepare suas mudanças:</p>
+            <pre><code class="language-bash">git add receita-bolo.txt  # "Separei essa mudança para enviar"</code></pre>
+          </div>
+          <div>
+            <p class="font-semibold">
+              Passo 4 - Anote oficialmente o que você fez:
+            </p>
+            <pre><code class="language-bash">git commit -m "Adicionei mais 1 ovo - bolo fica mais fofinho"</code></pre>
+          </div>
+          <div>
+            <p class="font-semibold">Passo 5 - Compartilhe com todo mundo:</p>
+            <pre><code class="language-bash">git push  # "Galera, olha que melhoria legal!"</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr class="my-12 border-slate-200" />
+
+      <section id="conflicts" class="mb-12">
+        <h2 class="text-3xl font-bold mb-6">
+          Conflitos - Quando duas pessoas mexem na mesma coisa 🤔
+        </h2>
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm border border-slate-200 space-y-6"
+        >
+          <div>
+            <h3 class="text-xl font-semibold">O que são conflitos?</h3>
+            <p>
+              Imagine que você mudou "asse por 30 minutos" para "35 minutos",
+              mas ao mesmo tempo sua prima mudou para "25 minutos". Quando vocês
+              tentam juntar as mudanças, qual tempo está certo? Isso é um
+              conflito! O Git pede sua ajuda para decidir.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold">
+              Como resolver conflitos - Passo a passo:
+            </h3>
+            <p class="font-semibold mt-4">1. Quando acontece:</p>
+            <pre><code class="language-bash">git pull
+# Git responde: "CONFLITO! Vocês mudaram a mesma linha."</code></pre>
+
+            <p class="font-semibold mt-4">2. O arquivo fica marcado assim:</p>
+            <pre><code class="language-text"><<<<<<< HEAD (sua versão)
+3. Asse por 35 minutos a 180°C
+=======
+3. Asse por 25 minutos a 180°C
+>>>>>>> main (versão do servidor)</code></pre>
+
+            <p class="font-semibold mt-4">3. Como resolver:</p>
+            <ul class="list-disc list-inside pl-4">
+              <li>Converse com a outra pessoa.</li>
+              <li>Decidam juntas qual é a versão correta.</li>
+              <li>
+                Edite o arquivo, remova as marcações (`<<<<<<<`, `=======`,
+                `>>>>>>>`) e deixe apenas a versão final.
+              </li>
+            </ul>
+
+            <p class="font-semibold mt-4">4. Finalize a resolução:</p>
+            <pre><code class="language-bash">git add receita-bolo.txt
+git commit -m "Resolvido conflito: decidimos por 30 minutos de forno"
+git push</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr class="my-12 border-slate-200" />
+
+      <section id="summary" class="mb-12">
+        <h2 class="text-3xl font-bold mb-6">
+          Resumo - Sua "receita" diária para usar Git 📋
+        </h2>
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm border border-slate-200 space-y-6"
+        >
+          <ol class="list-decimal list-inside space-y-3">
+            <li>
+              <strong><code>git fetch</code></strong> → "Tem novidade no caderno
+              compartilhado?"
+            </li>
+            <li>
+              <strong><code>git pull</code></strong> → "Vou pegar as novidades
+              para mim"
+            </li>
+            <li><strong>Faça suas mudanças</strong> → Edite, teste, melhore</li>
+            <li>
+              <strong><code>git add .</code></strong> → "Preparei todas minhas
+              mudanças"
+            </li>
+            <li>
+              <strong><code>git commit -m "descrição clara"</code></strong> →
+              "Anotei no histórico oficial"
+            </li>
+            <li>
+              <strong><code>git push</code></strong> → "Compartilhei com todo
+              mundo"
+            </li>
+          </ol>
+
+          <hr class="border-slate-200" />
+
+          <div>
+            <h3 class="text-xl font-semibold">
+              Quando der conflito (não entre em pânico!):
+            </h3>
+            <ol class="list-decimal list-inside space-y-2 mt-3">
+              <li>Abra o arquivo que está em conflito</li>
+              <li>
+                Procure pelas marcas: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>,
+                <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>
+              </li>
+              <li>Converse com sua equipe sobre qual versão usar</li>
+              <li>Delete as marcas e deixe só a versão final</li>
+              <li>
+                <code>git add</code>, <code>git commit</code>,
+                <code>git push</code> para finalizar
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Prism.js for syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  </body>
+</html>
