@@ -70,7 +70,7 @@
         class="mb-12 space-y-4 bg-white p-8 rounded-xl shadow-sm border border-slate-200"
       >
         <p>
-          Imagine que você e seus amigos gostariam de criar um caderno de
+          Imagine que você e sua família gostariam de criar um caderno de
           receitas colaborativo, onde todos pudessem escrever receitas, alterar
           os ingredientes ou o modo de preparo. Como vocês poderiam fazer isso
           sem deixar bagunçado?
@@ -192,18 +192,27 @@ git add .</code></pre>
             class="bg-white p-8 rounded-xl shadow-sm border border-slate-200"
           >
             <h3 class="text-2xl font-semibold mb-3">
-              Anotando no Livro de Receitas (git commit) 📝
+              Anotando no Caderno de Receitas (git commit) 📝
             </h3>
             <p class="mb-4">
               Agora que você selecionou as mudanças com
-              <strong>git add</strong>, o <strong>git commit</strong> realmente
-              escreve essas mudanças no histórico oficial do caderno, com uma
-              explicação do que foi alterado.
+              <strong>git add</strong>, o <strong>git commit</strong> salva
+              essas mudanças <strong>apenas no seu caderno local</strong> (no
+              seu computador), com uma explicação do que foi alterado.
             </p>
             <p class="mb-4">
-              É como escrever definitivamente na receita oficial: "Mudança feita
-              em 15/09/2025: Aumentei o açúcar porque testei e ficou mais
-              gostoso assim."
+              É como escrever no seu rascunho pessoal: "Mudança feita em
+              15/09/2025: Aumentei o açúcar porque testei e ficou mais gostoso
+              assim." Mas atenção:
+              <strong>isso ainda não foi compartilhado com ninguém!</strong>
+            </p>
+            <p
+              class="mb-4 bg-yellow-50 p-4 rounded-md border-l-4 border-yellow-400"
+            >
+              <strong>⚠️ Importante:</strong> O <code>git commit</code> NÃO
+              envia nada pela internet. Suas mudanças ficam salvas apenas no seu
+              computador. Para compartilhar com a família, você precisa usar o
+              <code>git push</code> depois.
             </p>
             <pre><code class="language-bash">git commit -m "Aumentei açúcar para 2 xícaras - fica mais doce"</code></pre>
           </div>
@@ -260,13 +269,25 @@ git add .</code></pre>
               Enviando Suas Receitas para Todos (git push) ⬆️
             </h3>
             <p class="mb-4">
-              Você testou uma melhoria na receita e agora quer compartilhar com
-              toda a família. O <strong>git push</strong> envia suas mudanças do
-              seu computador para o caderno compartilhado online.
+              Agora sim! Você já salvou suas mudanças localmente com
+              <strong>git commit</strong> e quer compartilhar com toda a
+              família. O <strong>git push</strong>
+              <strong>envia pela internet</strong> suas mudanças do seu
+              computador para o caderno compartilhado online.
             </p>
             <p class="mb-4">
-              É como colocar sua receita melhorada no caderno da família para
-              que todos possam ver e usar.
+              É como pegar seu rascunho pessoal e copiá-lo para o caderno
+              oficial da família, que fica na biblioteca para todos verem e
+              usarem.
+            </p>
+            <p
+              class="mb-4 bg-green-50 p-4 rounded-md border-l-4 border-green-400"
+            >
+              <strong>✅ Resumindo o fluxo:</strong><br />
+              1. <code>git add</code> = "Separei as mudanças"<br />
+              2. <code>git commit</code> = "Salvei no meu caderno pessoal"<br />
+              3. <code>git push</code> = "Agora enviei para o caderno da família
+              online"
             </p>
             <pre><code class="language-bash">git push</code></pre>
           </div>
@@ -294,10 +315,38 @@ git pull   # "Vou pegar as novidades para o meu caderno"</code></pre>
           </div>
           <div>
             <p class="font-semibold">Passo 2 - Faça suas mudanças:</p>
-            <ul class="list-disc list-inside pl-4">
-              <li>Abra o arquivo `receita-bolo.txt`</li>
-              <li>Mude "2 ovos" para "3 ovos" e salve o arquivo.</li>
-            </ul>
+            <p class="mb-3">
+              Vamos imaginar que você quer melhorar a receita. Abra o arquivo
+              <code>receita-bolo.txt</code> e faça esta mudança:
+            </p>
+
+            <div class="bg-slate-50 p-4 rounded-md mb-3">
+              <p class="font-medium text-slate-700 mb-2">
+                📝 ANTES (receita original):
+              </p>
+              <pre class="text-sm"><code class="language-text">BOLO DE CHOCOLATE
+
+Ingredientes:
+- 2 xícaras de farinha
+- 1 xícara de açúcar
+- 1/2 xícara de chocolate em pó
+- 2 ovos  ← VAMOS MUDAR ISSO
+- 1 xícara de leite</code></pre>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-md">
+              <p class="font-medium text-green-700 mb-2">
+                ✨ DEPOIS (sua melhoria):
+              </p>
+              <pre class="text-sm"><code class="language-text">BOLO DE CHOCOLATE
+
+Ingredientes:
+- 2 xícaras de farinha
+- 1 xícara de açúcar
+- 1/2 xícara de chocolate em pó
+- 3 ovos  ← MUDANÇA: mais 1 ovo para ficar fofinho
+- 1 xícara de leite</code></pre>
+            </div>
           </div>
           <div>
             <p class="font-semibold">Passo 3 - Prepare suas mudanças:</p>
@@ -327,11 +376,39 @@ git pull   # "Vou pegar as novidades para o meu caderno"</code></pre>
         >
           <div>
             <h3 class="text-xl font-semibold">O que são conflitos?</h3>
+            <p class="mb-4">
+              Imagine que você e sua prima estavam mexendo na receita ao mesmo
+              tempo. Vamos ver o que aconteceu:
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+              <div class="bg-blue-50 p-4 rounded-md">
+                <p class="font-medium text-blue-700 mb-2">👦 SUA VERSÃO:</p>
+                <pre
+                  class="text-sm"
+                ><code class="language-text">Modo de preparo:
+1. Misture os ingredientes secos
+2. Adicione os ovos e o leite
+3. Asse por 35 minutos a 180°C  ← VOCÊ MUDOU</code></pre>
+              </div>
+
+              <div class="bg-purple-50 p-4 rounded-md">
+                <p class="font-medium text-purple-700 mb-2">
+                  👩 VERSÃO DA PRIMA:
+                </p>
+                <pre
+                  class="text-sm"
+                ><code class="language-text">Modo de preparo:
+1. Misture os ingredientes secos
+2. Adicione os ovos e o leite
+3. Asse por 25 minutos a 180°C  ← ELA MUDOU</code></pre>
+              </div>
+            </div>
+
             <p>
-              Imagine que você mudou "asse por 30 minutos" para "35 minutos",
-              mas ao mesmo tempo sua prima mudou para "25 minutos". Quando vocês
-              tentam juntar as mudanças, qual tempo está certo? Isso é um
-              conflito! O Git pede sua ajuda para decidir.
+              Quando vocês tentam juntar as mudanças, qual tempo está certo: 35
+              ou 25 minutos? Isso é um conflito! O Git pede sua ajuda para
+              decidir.
             </p>
           </div>
           <div>
@@ -343,25 +420,65 @@ git pull   # "Vou pegar as novidades para o meu caderno"</code></pre>
 # Git responde: "CONFLITO! Vocês mudaram a mesma linha."</code></pre>
 
             <p class="font-semibold mt-4">2. O arquivo fica marcado assim:</p>
-            <pre><code class="language-text"><<<<<<< HEAD (sua versão)
+            <div class="bg-red-50 p-4 rounded-md border-l-4 border-red-400">
+              <p class="font-medium text-red-700 mb-2">
+                ⚠️ ARQUIVO COM CONFLITO:
+              </p>
+              <pre class="text-sm"><code class="language-text">BOLO DE CHOCOLATE
+
+Ingredientes:
+- 2 xícaras de farinha
+- 1 xícara de açúcar
+- 1/2 xícara de chocolate em pó
+- 3 ovos
+- 1 xícara de leite
+
+Modo de preparo:
+1. Misture os ingredientes secos
+2. Adicione os ovos e o leite
+<<<<<<< HEAD (sua versão)
 3. Asse por 35 minutos a 180°C
 =======
 3. Asse por 25 minutos a 180°C
 >>>>>>> main (versão do servidor)</code></pre>
+            </div>
 
             <p class="font-semibold mt-4">3. Como resolver:</p>
-            <ul class="list-disc list-inside pl-4">
-              <li>Converse com a outra pessoa.</li>
-              <li>Decidam juntas qual é a versão correta.</li>
+            <ol class="list-decimal list-inside pl-4 space-y-2">
               <li>
-                Edite o arquivo, remova as marcações (`<<<<<<<`, `=======`,
-                `>>>>>>>`) e deixe apenas a versão final.
+                Converse com sua prima: "Oi prima, você testou com 25 minutos?"
               </li>
-            </ul>
+              <li>
+                Ela responde: "Sim! 25 minutos ficou perfeito, não ressecou"
+              </li>
+              <li>Vocês decidem: "Vamos usar 25 minutos então!"</li>
+              <li>Edite o arquivo removendo as marcas de conflito:</li>
+            </ol>
+
+            <div
+              class="bg-green-50 p-4 rounded-md border-l-4 border-green-400 mt-3"
+            >
+              <p class="font-medium text-green-700 mb-2">
+                ✅ ARQUIVO RESOLVIDO:
+              </p>
+              <pre class="text-sm"><code class="language-text">BOLO DE CHOCOLATE
+
+Ingredientes:
+- 2 xícaras de farinha
+- 1 xícara de açúcar
+- 1/2 xícara de chocolate em pó
+- 3 ovos
+- 1 xícara de leite
+
+Modo de preparo:
+1. Misture os ingredientes secos
+2. Adicione os ovos e o leite
+3. Asse por 25 minutos a 180°C  ← CONFLITO RESOLVIDO!</code></pre>
+            </div>
 
             <p class="font-semibold mt-4">4. Finalize a resolução:</p>
             <pre><code class="language-bash">git add receita-bolo.txt
-git commit -m "Resolvido conflito: decidimos por 30 minutos de forno"
+git commit -m "Resolvido conflito: decidimos por 25 minutos de forno"
 git push</code></pre>
           </div>
         </div>
